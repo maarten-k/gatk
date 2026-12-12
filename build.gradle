@@ -582,6 +582,12 @@ tasks.withType(ShadowJar).configureEach {
     transform(AppendingTransformer) {
         resource = 'reference.conf'
     }
+    // Merge the Log4j2 plugin caches (META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat)
+    // contributed by the various dependencies. Without this, one dependency's cache shadows
+    // log4j-core's in the fat jar, PatternLayout loses almost all converters, and every pattern
+    // fails at runtime with "Unrecognized format specifier [d]" / "Unrecognized conversion specifier ...".
+    transform(com.github.jengelman.gradle.plugins.shadow.transformers.Log4j2PluginsCacheFileTransformer)
+
 }
 
 apply from: "testsettings.gradle"

@@ -67,21 +67,39 @@ tasks.withType(Test) {
         // listen to events in the test execution lifecycle
         addTestListener(new TestListener() {
             @Override
+            void beforeSuite(TestDescriptor descriptor) {}
+
+            @Override
+            void afterSuite(TestDescriptor descriptor, TestResult result) {}
+
+            @Override
             void beforeTest(TestDescriptor descriptor) {
                 count++
                 if( count % 10000 == 0) {
                     logger.lifecycle("Finished "+ Integer.toString(count++) + " tests")
                 }
             }
+
+            @Override
+            void afterTest(TestDescriptor descriptor, TestResult result) {}
         })
     } else {
         // show standard out and standard error of the test JVM(s) on the console
         testLogging.showStandardStreams = true
         addTestListener(new TestListener() {
             @Override
+            void beforeSuite(TestDescriptor descriptor) {}
+
+            @Override
+            void afterSuite(TestDescriptor descriptor, TestResult result) {}
+
+            @Override
             void beforeTest(TestDescriptor descriptor) {
                 logger.lifecycle("Running Test: " + descriptor)
             }
+
+            @Override
+            void afterTest(TestDescriptor descriptor, TestResult result) {}
         })
 
         // listen to standard out and standard error of the test JVM(s)
@@ -100,10 +118,19 @@ tasks.withType(Test) {
     
     addTestListener(new TestListener() {
         @Override
+        void beforeSuite(TestDescriptor descriptor) {}
+
+        @Override
         void afterSuite(TestDescriptor desc, TestResult result) {
             if (!desc.parent) { // will match the outermost suite
                 println "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} successes, ${result.failedTestCount} failures, ${result.skippedTestCount} skipped)"
             }
         }
+
+        @Override
+        void beforeTest(TestDescriptor descriptor) {}
+
+        @Override
+        void afterTest(TestDescriptor descriptor, TestResult result) {}
     })
 }
